@@ -1,0 +1,3 @@
+# The Python application uses only the Python standard library.
+# Install CPython 3.13+ with Tcl/Tk for the optional desktop dialogs.
+# llama.cpp, GGUF models, and optional native capture are external assets.

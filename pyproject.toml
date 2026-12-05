@@ -1,0 +1,11 @@
+[project]
+name = "lumine2-amd"
+version = "0.1.0"
+description = "Local game control and supervised action-head learning on Windows and AMD Vulkan"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = []
+
+[tool.lumine]
+source-layout = "Run from this checkout; no pip installation is required."

@@ -1,0 +1,27 @@
+{# Lumine2-AMD integration template: text and image messages only. #}
+{%- for message in messages %}
+    {%- if message.role not in ['system', 'user', 'assistant'] %}
+        {{- raise_exception('Unsupported message role for game inference.') }}
+    {%- endif %}
+    {{- '<|im_start|>' ~ message.role ~ '\n' }}
+    {%- if message.content is string %}
+        {{- message.content }}
+    {%- else %}
+        {%- for part in message.content %}
+            {%- if part.type == 'text' %}
+                {{- part.text }}
+            {%- elif part.type == 'image_url' or part.type == 'image' %}
+                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}
+            {%- else %}
+                {{- raise_exception('Only text and images are supported.') }}
+            {%- endif %}
+        {%- endfor %}
+    {%- endif %}
+    {{- '<|im_end|>\n' }}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if response_prefix is defined and response_prefix is not none %}
+        {{- response_prefix }}
+    {%- endif %}
+{%- endif %}

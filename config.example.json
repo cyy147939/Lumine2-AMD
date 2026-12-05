@@ -1,0 +1,5 @@
+{
+  "assets_root": "REPLACE_WITH_LOCAL_ASSETS_DIRECTORY",
+  "port": 18764,
+  "game_paths": {}
+}

@@ -1,0 +1,48 @@
+# Local configuration and credentials
+config.local.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+# Model assets, runtime binaries, and personal game data
+models/
+runtime/
+data/
+logs/
+*.gguf
+*.sqlite3
+*.sqlite3-*
+*.log
+*.lock
+training/continuous/
+training/demonstrations*/
+training/panel-demonstrations/
+training/action-review/
+training/nishuihan*/
+training/deployed-policy.json
+training/.candidate*/
+# Python, native builds, and local test output
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+*.zip
+*.lnk
+*.tmp
+local-data/
+# Additional private experiment artifacts and archives
+datasets/
+checkpoints/
+*.sqlite
+*.db
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.p12
+*.7z
