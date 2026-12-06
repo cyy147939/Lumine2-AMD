@@ -135,7 +135,9 @@ class LocalSettings(unittest.TestCase):
     def test_environment_overrides_config(self):
         self.config.write_text('{"assets_root":"ignored","port":18766}', encoding='utf-8')
         with patch.dict(os.environ, {'LUMINE_ASSETS_ROOT': str(self.config.parent), 'LUMINE_PORT': '18767'}):
-            self.assertEqual(assets_root(), self.config.parent)
+            # assets_root() resolves the override. On Windows CI the temp directory
+            # can be an 8.3 short path (RUNNER~1) that resolve() expands.
+            self.assertEqual(assets_root(), self.config.parent.resolve())
             self.assertEqual(console_port(), 18767)
 
     def test_invalid_port_rejected(self):
